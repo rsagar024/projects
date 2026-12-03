@@ -67,11 +67,11 @@ footer a{text-decoration:none}
 <header class="top"><div class="logo" aria-hidden="true">F</div><div class="brand">FileFlow<small>by Arovyx Studio</small></div></header>
 <main class="card">
 <h1>Privacy Policy</h1>
-<p class="meta">Effective and last updated: 26 November 2026</p>
+<p class="meta">Effective and last updated: 3 December 2026</p>
 <p class="lead">FileFlow lets you store, browse and sync your files using your <strong>own Telegram account</strong> as the storage. This policy explains what information the FileFlow app handles, where it goes, and the choices you have.</p>
 <div class="note">
 <p><strong>The short version</strong></p>
-<p>FileFlow has no servers of its own and no FileFlow account. Your files, phone number, login code and password go directly between your device and Telegram &mdash; Arovyx Studio never receives them. The only data that reaches us (through Google Firebase) is pseudonymous app usage statistics and crash reports.</p>
+<p>FileFlow has no file servers of its own and no FileFlow account. Your files, phone number, login code and password go directly between your device and Telegram &mdash; Arovyx Studio never receives them. What reaches us is limited to diagnostic logs (app events and errors, never file names or contents), optional usage statistics and crash reports. Google handles payments for FileFlow Pro and, for Free users, shows ads.</p>
 </div>
 
 <nav class="toc" aria-label="Contents"><b>Contents</b>
@@ -80,8 +80,10 @@ footer a{text-decoration:none}
 <li><a href="#how">How FileFlow works</a></li>
 <li><a href="#telegram">Data handled through Telegram</a></li>
 <li><a href="#device">Data stored on your device</a></li>
-<li><a href="#encryption">Optional encryption</a></li>
-<li><a href="#analytics">Analytics &amp; crash reports</a></li>
+<li><a href="#encryption">Encryption &amp; app lock</a></li>
+<li><a href="#diagnostics">Diagnostics, analytics &amp; crash reports</a></li>
+<li><a href="#purchases">Purchases (FileFlow Pro)</a></li>
+<li><a href="#ads">Ads</a></li>
 <li><a href="#permissions">Device permissions</a></li>
 <li><a href="#sharing">Sharing &amp; selling</a></li>
 <li><a href="#retention">Retention &amp; deletion</a></li>
@@ -100,8 +102,8 @@ footer a{text-decoration:none}
 <h2 id="how">2. How FileFlow works</h2>
 <ul>
 <li>You sign in with your Telegram account &mdash; by phone number and login code (plus your two-step verification password if you have one), or by scanning a QR code with Telegram on another device. Sign-in uses Telegram&rsquo;s official client library (TDLib) running <strong>on your device</strong>.</li>
-<li>FileFlow creates a private storage group in your Telegram account and uploads the files you choose to it. Telegram stores them; FileFlow organises them into folders on your device.</li>
-<li>There is no FileFlow server, no FileFlow user account and no FileFlow database in the cloud. We cannot see, open, restore or delete your files or your Telegram account.</li>
+<li>FileFlow creates a private storage group (&ldquo;FileFlow Storage&rdquo;) in your Telegram account and uploads the files you choose to it. With FileFlow Pro you can create more storage groups (named &ldquo;FileFlow &middot; <em>name</em>&rdquo;). Telegram stores the files; FileFlow organises them into folders on your device.</li>
+<li>There is no FileFlow file server, no FileFlow user account and no FileFlow database in the cloud. We cannot see, open, restore or delete your files or your Telegram account.</li>
 </ul>
 
 <h2 id="telegram">3. Data handled through Telegram</h2>
@@ -110,7 +112,8 @@ footer a{text-decoration:none}
 <li><strong>Sign-in details:</strong> your phone number, the login code, your two-step verification password (if set), and the session Telegram creates for this device.</li>
 <li><strong>Your profile:</strong> name, username and profile photo, shown on the You tab. If you edit your name or photo in FileFlow, the change is sent to Telegram.</li>
 <li><strong>Your files:</strong> the files you upload, and a small preview image (up to 320&nbsp;px) made on your device for images, videos, audio covers and PDFs &mdash; never for encrypted files.</li>
-<li><strong>File details (metadata):</strong> each upload carries a caption with the file name, folder, size, type, a content hash (used to detect duplicates), upload time, a favourite flag and, for encrypted files, encryption parameters. A pinned message in the storage group keeps your empty folders and, if you use encryption, your passphrase-protected key.</li>
+<li><strong>File details (metadata):</strong> each upload carries a caption with the file name, folder, size, type, a content hash (used to detect duplicates), upload time, a favourite flag and, for files in the Trash, the date they will be deleted. For encrypted files the name, folder, size, time, hash and favourite flag are encrypted too.</li>
+<li><strong>Storage settings:</strong> a pinned message in each storage group keeps your empty folders and, in the main group, the list of your storage groups, your passphrase-protected encryption key (if you use encryption), and whether this Telegram account is a FileFlow supporter or has redeemed a Pro code.</li>
 <li><strong>Active sessions:</strong> the Devices screen reads your Telegram sessions from Telegram so you can end them.</li>
 </ul>
 <p>Arovyx Studio does not receive a copy of any of this.</p>
@@ -121,61 +124,89 @@ footer a{text-decoration:none}
 <thead><tr><th>What</th><th>Why</th><th>Removed when</th></tr></thead>
 <tbody>
 <tr><td>Telegram session and TDLib database</td><td>Keep you signed in</td><td>You log out</td></tr>
-<tr><td>File index (names, folders, sizes, dates)</td><td>Fast browsing and search; rebuilt from Telegram when needed</td><td>You log out</td></tr>
-<tr><td>Downloaded and cached files, previews</td><td>Open, preview, stream and share files</td><td>You clear the cache (You tab) or log out</td></tr>
-<tr><td>Transfer queue and temporary copies</td><td>Resume uploads and downloads after the app is closed</td><td>The transfer finishes or is cancelled</td></tr>
-<tr><td>Settings (theme, share folder, encryption on/off)</td><td>Remember your choices</td><td>You uninstall (most are also cleared when you log out)</td></tr>
-<tr><td>Encryption key (if enabled), in secure storage</td><td>Encrypt and decrypt your files</td><td>You log out</td></tr>
+<tr><td>File index (names, folders, sizes, dates), encrypted on the device</td><td>Fast browsing and search; rebuilt from Telegram when needed</td><td>You log out</td></tr>
+<tr><td>Downloaded and cached files, previews</td><td>Open, preview, stream and share files</td><td>You clear the cache (You tab) or log out; decrypted copies of encrypted files within minutes of use</td></tr>
+<tr><td>Transfer queue (encrypted) and temporary copies</td><td>Resume uploads and downloads after the app is closed</td><td>The transfer finishes or is cancelled, or you log out</td></tr>
+<tr><td>Saved searches</td><td>Run searches you saved again</td><td>You delete them or log out</td></tr>
+<tr><td>Folder backup choice and a record of backed-up files (fingerprints only, no file names)</td><td>Back up only new or changed files</td><td>You turn backup off or log out</td></tr>
+<tr><td>Pro status (purchase check cache, redeemed codes)</td><td>Show Pro features when Google Play can&rsquo;t be reached</td><td>Purchase cache on logout; redeemed codes on uninstall</td></tr>
+<tr><td>Settings (theme, colours and app icon, share folder, privacy and ad choices, app lock)</td><td>Remember your choices</td><td>You uninstall (account settings such as the share folder are also cleared when you log out)</td></tr>
+<tr><td>Encryption key (if enabled)</td><td>Encrypt and decrypt your files</td><td>You log out</td></tr>
 </tbody>
 </table>
 <p>Videos and audio are streamed to the built-in player through a local server that only listens on your device (<code>127.0.0.1</code>) and cannot be reached from the network. Encrypted files are never streamed this way.</p>
 <p>FileFlow only downloads file contents you ask for (opening, previewing, playing, downloading or sharing a file). Starting the app only syncs file details.</p>
 
-<h2 id="encryption">5. Optional encryption</h2>
-<p>You can turn on client-side encryption. Files are then encrypted on your device before upload, so Telegram only stores encrypted data. Your key is protected by a passphrase you choose; the protected key is stored in your Telegram storage group so your other devices can use it, and the unlocked key is kept in your device&rsquo;s secure storage.</p>
+<h2 id="encryption">5. Encryption &amp; app lock</h2>
+<p>You can turn on client-side encryption. Files are then encrypted on your device before upload, so Telegram only stores encrypted data. Your key is protected by a passphrase you choose; the protected key is stored in your Telegram storage group so your other devices can use it. On the device the unlocked key is kept only in memory, or protected by the app lock.</p>
+<p>The optional app lock uses your device&rsquo;s fingerprint, face or screen-lock check through Android. FileFlow never receives your biometric data; it only learns whether the check succeeded. While the app lock is on, notifications don&rsquo;t show file names.</p>
 <div class="warn"><p><strong>We never see your passphrase and cannot recover it.</strong> If you forget it, files you encrypted cannot be opened by anyone.</p></div>
 
-<h2 id="analytics">6. Analytics &amp; crash reports</h2>
-<p>FileFlow uses Google Firebase services, operated by Google LLC:</p>
+<h2 id="diagnostics">6. Diagnostics, analytics &amp; crash reports</h2>
+<h3>Diagnostic logs (SealedTrace)</h3>
+<p>To find and fix problems, the app sends diagnostic logs to SealedTrace, the logging service we use. They record app events and errors &mdash; for example app start, screens opened, sign-in steps, syncs, uploads and downloads (with sizes as ranges), playback, purchases and ads &mdash; together with your Telegram display name (or username), a pseudonymous identifier derived from your Telegram id, a pseudonymous device identifier, the device model and the app version. Logs are encrypted on your device so that only the SealedTrace server can open them.</p>
+<p>They <strong>never</strong> include your files, file or folder names, captions, search text, phone number, login codes, passwords or encryption keys. Logging out sends what is waiting and then clears the logs kept on the device.</p>
+<h3>Firebase (Google)</h3>
 <ul>
-<li><strong>Firebase Analytics</strong> collects automatic, pseudonymous usage events (for example first open, session start, app updates and screens viewed), together with an app-instance identifier, device model, operating-system version, app version, language and approximate location derived from your IP address.</li>
-<li><strong>Firebase Crashlytics</strong> collects crash and error reports: stack traces, device model, OS version, app version, free memory and storage, and an installation identifier.</li>
+<li><strong>Firebase Analytics</strong> (switch &ldquo;Share usage analytics&rdquo; on the You tab, on by default): automatic, pseudonymous usage events (for example first open, session start, app updates and screens viewed) and a few FileFlow events (paywall opened and from where, purchase started and how it ended, restore), together with an app-instance identifier, device model, operating-system version, app version, language and approximate location derived from your IP address. Analytics never uses the advertising ID and never sets a user id. If you turn it off, nothing is sent.</li>
+<li><strong>Firebase Crashlytics</strong> (switch &ldquo;Send crash reports&rdquo;, off until you turn it on): crash and error reports with stack traces, device model, OS version, app version, free memory and storage, and an installation identifier. Error messages are cleaned so they don&rsquo;t carry file names or paths.</li>
+<li><strong>Firebase Remote Config</strong>: the app downloads settings (for example which ads are on and paywall options), sending an app-instance identifier.</li>
 </ul>
-<p>These help us understand how the app is used and fix bugs. They <strong>do not</strong> include your files, file names, folders, phone number, Telegram messages or login details. Google processes this data under the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy terms</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Analytics data is kept for up to 14 months and crash reports for up to 90 days.</p>
-<p>FileFlow shows no ads and uses no advertising identifiers or ad networks.</p>
+<p>None of these include your files, file names, folders, phone number, Telegram messages or login details. Google processes this data under the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy terms</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Analytics data is kept for up to 14 months and crash reports for up to 90 days.</p>
 
-<h2 id="permissions">7. Device permissions</h2>
+<h2 id="purchases">7. Purchases (FileFlow Pro)</h2>
+<p>FileFlow Pro (monthly or yearly subscription, or a one-time Lifetime purchase) and tips are sold through <strong>Google Play</strong>. Google handles payment and your payment details under the <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice" target="_blank" rel="noopener">Google Payments Privacy Notice</a>; we never see your card or billing address.</p>
 <ul>
-<li><strong>Internet and network state:</strong> to talk to Telegram.</li>
+<li>The app receives the purchase record from Google Play (product, purchase time, order id and a purchase token) and checks Google&rsquo;s signature <strong>on your device</strong>. There is no FileFlow purchase server.</li>
+<li>To tie Pro to the Telegram account that bought it, the app gives Google Play a one-way hash of your Telegram id, not the id itself.</li>
+<li>Whether your account is a supporter or has redeemed a Pro code is also kept in your own Telegram storage group (section 3), so your other devices know.</li>
+</ul>
+
+<h2 id="ads">8. Ads</h2>
+<p>Free users of the Android app may see ads from <strong>Google AdMob</strong>: a banner on Home and Transfers and an occasional full-screen ad when opening a file or between videos. FileFlow Pro has no ads.</p>
+<ul>
+<li>AdMob may collect your device&rsquo;s advertising ID, IP address, device and app information, and how you interact with ads, to show, measure and (if you allow it) personalise ads. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from partner apps</a>.</li>
+<li>Where the law requires it (for example in the EEA and the UK), Google&rsquo;s consent form asks first. You can change that choice later under <strong>You &rarr; Ads &rarr; Privacy choices</strong>, and turn off <strong>Personalised ads</strong> there at any time.</li>
+<li>Ads are <strong>never</strong> based on your files, file names or folders, and FileFlow shares none of them with ad networks. Ads are not shown while the app is locked or while you share files into FileFlow.</li>
+<li>You can also reset or delete your advertising ID in your device&rsquo;s settings (Google &rarr; Ads).</li>
+</ul>
+
+<h2 id="permissions">9. Device permissions</h2>
+<ul>
+<li><strong>Internet, network and Wi-Fi state:</strong> to talk to Telegram, and to run folder backup only on Wi-Fi if you choose.</li>
 <li><strong>Notifications:</strong> to show upload and download progress, the &ldquo;uploaded&rdquo; confirmation and media playback controls.</li>
 <li><strong>Foreground service (data sync, media playback) and wake lock:</strong> to keep transfers running and music playing while the app is in the background, and keep the screen on while a video plays.</li>
-<li><strong>Files you pick or share:</strong> FileFlow only reads the files you choose in the system picker or share to it from another app. It does not scan your storage.</li>
+<li><strong>Biometrics:</strong> only for the optional app lock.</li>
+<li><strong>Advertising ID and Google Play billing:</strong> for ads (Free users) and purchases, as described above.</li>
+<li><strong>Files and folders you pick or share:</strong> FileFlow only reads the files you choose in the system picker or share to it from another app, and, for folder backup, the one folder you pick in Android&rsquo;s folder picker (until you choose another folder or turn backup off). It asks for no storage or media permission and does not scan your storage.</li>
 </ul>
 
-<h2 id="sharing">8. Sharing &amp; selling</h2>
-<p>We do not sell, rent or trade personal information. Besides Telegram (which you use as your storage) and Google Firebase (analytics and crash reports, as above), FileFlow sends your data to no one. We may disclose information we hold only if required by law.</p>
+<h2 id="sharing">10. Sharing &amp; selling</h2>
+<p>We do not sell, rent or trade personal information. Besides Telegram (which you use as your storage), Google (Firebase, Google Play and AdMob, as above) and SealedTrace (diagnostic logs), FileFlow sends your data to no one. We may disclose information we hold only if required by law.</p>
 
-<h2 id="retention">9. Retention &amp; deletion</h2>
+<h2 id="retention">11. Retention &amp; deletion</h2>
 <ul>
-<li>Data on your device stays until you clear the cache, log out or uninstall FileFlow.</li>
-<li>Your files stay in your Telegram account until you delete them (in FileFlow or in Telegram) or delete the storage group.</li>
-<li>Analytics and crash data are kept for the periods in section 6 and can be deleted on request.</li>
+<li>Data on your device stays until you clear the cache, log out or uninstall FileFlow (see the table in section 4).</li>
+<li>Files you delete in FileFlow first go to the <strong>Trash</strong>, where you can restore them. They are deleted from Telegram for good after 7 days (30 with Pro), the next time FileFlow syncs, or right away with <strong>Delete forever</strong> or <strong>Empty Trash</strong>.</li>
+<li>Your files stay in your Telegram account until you delete them (in FileFlow or in Telegram) or delete the storage groups.</li>
+<li>Diagnostic logs are kept only as long as we need them to investigate problems. Analytics and crash data are kept for the periods in section 6. All can be deleted on request.</li>
+<li>Purchase records are kept by Google Play under Google&rsquo;s policies.</li>
 </ul>
 <p>See <a href="https://rsagar024.github.io/projects/fileflow/delete-account/">Delete your account and data</a> for step-by-step instructions.</p>
 
-<h2 id="security">10. Security</h2>
-<p>Communication with Telegram is encrypted by Telegram&rsquo;s MTProto protocol. Keys and settings are kept in the platform&rsquo;s secure storage (Android Keystore, iOS Keychain). Optional client-side encryption adds protection so that even Telegram stores only encrypted data. No method of storage or transmission is completely secure, so we cannot guarantee absolute security.</p>
+<h2 id="security">12. Security</h2>
+<p>Communication with Telegram is encrypted by Telegram&rsquo;s MTProto protocol. Keys and settings are kept in the platform&rsquo;s secure storage (Android Keystore, iOS Keychain), and the file index and transfer queue on the device are encrypted. Optional client-side encryption adds protection so that even Telegram stores only encrypted data, and the optional app lock keeps the app closed to anyone who picks up your unlocked phone. No method of storage or transmission is completely secure, so we cannot guarantee absolute security.</p>
 
-<h2 id="rights">11. Your rights</h2>
-<p>Depending on where you live (for example under the GDPR, the UK GDPR, India&rsquo;s Digital Personal Data Protection Act 2023 or US state privacy laws), you may have the right to access, correct or delete your personal data, to object to or restrict its processing, and to complain to your local data protection authority. Because your files and account data live in your own Telegram account and on your device, you can manage most of it directly. For analytics and crash data, email us at <a href="mailto:app.development.arovyx@gmail.com">app.development.arovyx@gmail.com</a>; we respond within 30 days.</p>
+<h2 id="rights">13. Your rights</h2>
+<p>Depending on where you live (for example under the GDPR, the UK GDPR, India&rsquo;s Digital Personal Data Protection Act 2023 or US state privacy laws), you may have the right to access, correct or delete your personal data, to object to or restrict its processing, to withdraw consent, and to complain to your local data protection authority. Because your files and account data live in your own Telegram account and on your device, you can manage most of it directly, and the You tab lets you turn off usage analytics, crash reports and personalised ads. For diagnostic logs, analytics and crash data, email us at <a href="mailto:app.development.arovyx@gmail.com">app.development.arovyx@gmail.com</a>; we respond within 30 days.</p>
 
-<h2 id="children">12. Children</h2>
-<p>FileFlow is not directed at children under 13 (or under 16 in the European Economic Area), and Telegram itself requires users to meet its minimum age. We do not knowingly collect data from children. If you believe a child has used FileFlow, contact us and we will request deletion of any related analytics data.</p>
+<h2 id="children">14. Children</h2>
+<p>FileFlow is not directed at children under 13 (or under 16 in the European Economic Area), and Telegram itself requires users to meet its minimum age. We do not knowingly collect data from children. If you believe a child has used FileFlow, contact us and we will delete any related diagnostic data and request deletion of related analytics data.</p>
 
-<h2 id="changes">13. Changes to this policy</h2>
+<h2 id="changes">15. Changes to this policy</h2>
 <p>We may update this policy when the app changes. We will update the date at the top and, for significant changes, tell you in the app or on this page before they take effect.</p>
 
-<h2 id="contact">14. Contact us</h2>
+<h2 id="contact">16. Contact us</h2>
 <p><strong>Arovyx Studio</strong><br>Email: <a href="mailto:app.development.arovyx@gmail.com">app.development.arovyx@gmail.com</a></p>
 </main>
 <footer>
