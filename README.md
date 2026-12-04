@@ -17,6 +17,7 @@ https://<user>.github.io/<repo>/<folder>/
 | Privacy Policy | [`color-tap/privacy/`](color-tap/privacy/) |
 | Terms & Conditions | [`color-tap/terms/`](color-tap/terms/) |
 | Delete Account | [`color-tap/delete-account/`](color-tap/delete-account/) |
+| app-ads.txt | [`color-tap/app-ads.txt`](color-tap/app-ads.txt) |
 
 ### FileFlow
 
